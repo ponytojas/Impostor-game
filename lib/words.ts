@@ -197,4 +197,4 @@ export const palabrasJuego = [
   "Ermita",
   "Mezquita",
   "Sinagoga",
-];
+]

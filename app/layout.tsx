@@ -10,12 +10,11 @@ const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono"
 
 export const metadata: Metadata = {
   title: "Juego del Impostor",
-  description: "¿Quién es el impostor? Un juego de dedución y misterio para jugar con amigos",
+  description: "¿Quién es el impostor? Un juego de deducción y misterio para jugar con amigos",
   icons: {
     icon: "/icon.svg",
     apple: "/apple-icon.png",
   },
-    generator: 'v0.app'
 }
 
 export default function RootLayout({
