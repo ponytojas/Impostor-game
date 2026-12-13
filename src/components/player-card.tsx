@@ -1,27 +1,28 @@
 import { Eye, VenetianMask } from "lucide-react"
-import { IMPOSTOR, REVEAL_MS, type Player } from "@/lib/game"
+import { IMPOSTOR_ROLE, REVEAL_DURATION_SECONDS } from "@/domain/game/constants"
+import type { Player } from "@/domain/game/types"
 import { cn } from "@/lib/utils"
 
 type Props = {
   player: Player
   index: number
-  revealedUntil: number | undefined
-  now: number
+  // Seconds before the card hides again; undefined while face down
+  secondsLeft: number | undefined
   onToggle: () => void
 }
 
 // Revealed cards share the black display; only the impostor's content changes (yellow mask), so the
 // difference is readable up close but there is no full-card colour flash visible across the table
-export function PlayerCard({ player, index, revealedUntil, now, onToggle }: Props) {
-  const revealed = revealedUntil !== undefined
-  const isImpostor = player.role === IMPOSTOR
-  const secondsLeft = revealed ? Math.max(1, Math.ceil((revealedUntil - now) / 1000)) : 0
+export function PlayerCard({ player, index, secondsLeft, onToggle }: Props) {
+  const revealed = secondsLeft !== undefined
+  const isImpostor = player.role === IMPOSTOR_ROLE
   const number = String(index + 1).padStart(2, "0")
 
   return (
     <button
       type="button"
       onClick={onToggle}
+      data-testid={`player-card-${index}`}
       aria-pressed={revealed}
       aria-label={revealed ? `${player.name}: ocultar carta` : `${player.name}: ver carta`}
       style={{ animationDelay: `${Math.min(index, 8) * 30}ms` }}
@@ -35,7 +36,7 @@ export function PlayerCard({ player, index, revealedUntil, now, onToggle }: Prop
           {revealed ? "Tu carta" : `Carta ${number}`}
         </span>
         {revealed && (
-          <span className="tabular text-sm text-screen-text" aria-hidden="true">
+          <span className="tabular text-sm text-screen-text" aria-hidden="true" data-testid="player-timer">
             {secondsLeft}s
           </span>
         )}
@@ -44,12 +45,12 @@ export function PlayerCard({ player, index, revealedUntil, now, onToggle }: Prop
       {revealed ? (
         <span aria-live="polite" className="flex flex-col gap-2">
           {isImpostor ? (
-            <span className="flex items-center gap-2 text-support">
+            <span className="flex items-center gap-2 text-support" data-testid="player-role">
               <VenetianMask className="size-7 shrink-0" strokeWidth={1.5} aria-hidden="true" />
               <span className="text-lg font-medium">impostor</span>
             </span>
           ) : (
-            <span className="text-lg break-words hyphens-auto" lang="es">
+            <span className="text-lg break-words hyphens-auto" lang="es" data-testid="player-role">
               {player.role.toLocaleLowerCase()}
             </span>
           )}
@@ -65,9 +66,8 @@ export function PlayerCard({ player, index, revealedUntil, now, onToggle }: Prop
         <span className="flex flex-col gap-2">
           <span aria-hidden="true" className="h-1.5 overflow-hidden rounded-full bg-screen-text/20">
             <span
-              key={revealedUntil}
               className="block h-full origin-left rounded-full bg-owner motion-safe:animate-drain"
-              style={{ animationDuration: `${REVEAL_MS}ms` }}
+              style={{ animationDuration: `${REVEAL_DURATION_SECONDS}s` }}
             />
           </span>
           <span className="text-sm text-screen-text/70">Toca para ocultar</span>

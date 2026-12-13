@@ -11,6 +11,7 @@ A fast, social party game built with React and Vite. Add the players, pass the d
 - Quick setup: add 3+ players and deal
 - Secret reveal: each card shows its role for 5 seconds
 - New rounds with the same players, random first player
+- Crazy mode: 20 % of rounds secretly become all impostors, one innocent or no impostor
 - Responsive UI for desktop and mobile play
 - Light and dark mode
 
@@ -38,6 +39,8 @@ pnpm preview    # serve dist/ locally
 pnpm lint       # oxlint
 pnpm format     # oxfmt
 pnpm typecheck  # tsc
+pnpm test       # Vitest (engine + hooks)
+pnpm test:e2e   # Playwright against the production build
 ```
 
 ## Project structure
@@ -45,7 +48,9 @@ pnpm typecheck  # tsc
 - `index.html` page shell, metadata and theme init script
 - `src/main.tsx` entry point, `src/App.tsx` the game, `src/index.css` Tailwind and design tokens
 - `src/components/` screens, cards and controls; `src/styles/` generated design tokens
-- `src/lib/` utilities, game logic (`game.ts`) and word list (`words.ts`)
+- `src/domain/game/` game engine, `src/hooks/` game flow and reveal timers
+- `src/lib/` utilities and word list (`words.ts`)
+- `e2e/` Playwright specs
 - `public/` static assets
 
 ## Deployment

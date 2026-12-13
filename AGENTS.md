@@ -5,7 +5,8 @@
 - Vite + React single-page app. `index.html` holds metadata and the theme init script; `src/main.tsx` mounts `src/App.tsx` (the whole game).
 - `src/index.css` holds Tailwind setup and design tokens.
 - `src/components/` contains the React components: screens (`setup-screen.tsx`, `game-screen.tsx`), `player-card.tsx`, the `Key` control (`key.tsx`) and the theme toggle.
-- `src/lib/` houses utilities, pure game logic and domain data (`utils.ts`, `game.ts`, `words.ts`, `theme.ts`).
+- `src/domain/game/` is the pure game engine (types, constants, `createGameRound`, Crazy Mode); `src/hooks/` holds game flow (`use-impostor-game`) and reveal timers (`use-reveal-timers`).
+- `src/lib/` houses utilities and data (`utils.ts`, `words.ts`, `theme.ts`).
 - `public/` stores static assets like icons and images served at the site root.
 
 ## Build, Test, and Development Commands
@@ -38,8 +39,9 @@ Use `pnpm` (lockfile is `pnpm-lock.yaml`):
 
 ## Testing Guidelines
 
-- No automated test framework or scripts are configured yet.
-- If you add tests, include a `test` script in `package.json` and use clear file names like `*.test.tsx`.
+- `pnpm test` runs Vitest: pure engine tests in `src/domain/game/*.test.ts` (inject `random` for determinism) and hook tests in `src/hooks/*.test.ts` (jsdom + fake timers).
+- `pnpm test:e2e` runs Playwright (`e2e/`) against the production build served by `vite preview`; it uses `page.clock` for the reveal timer and stable `data-testid`s (`first-player-name`, `player-card-<i>`, `player-role`, `player-timer`).
+- Keep state updaters pure: no timers or side effects inside `setState` callbacks (StrictMode runs them twice).
 
 ## Commit & Pull Request Guidelines
 

@@ -2,7 +2,9 @@ import { useId, useRef, useState, type ReactNode, type SubmitEvent } from "react
 import { ChevronDown, CircleAlert, Plus, X } from "lucide-react"
 import { AppHeader } from "@/components/app-header"
 import { Key } from "@/components/key"
-import { MAX_NAME_LENGTH, MIN_PLAYERS } from "@/lib/game"
+import { cn } from "@/lib/utils"
+import { CRAZY_MODE_PROBABILITY, MAX_NAME_LENGTH, MIN_PLAYERS } from "@/domain/game/constants"
+import type { AddPlayerResult } from "@/hooks/use-impostor-game"
 import { palabrasJuego } from "@/lib/words"
 
 // Yellow (support) always means "the secret / the impostor": the sticker, these marks and the impostor's card
@@ -25,11 +27,21 @@ const STEPS: ReactNode[] = [
 
 type Props = {
   names: string[]
-  onNamesChange: (names: string[]) => void
+  crazyMode: boolean
+  onAddPlayer: (name: string) => AddPlayerResult
+  onRemovePlayer: (name: string) => void
+  onCrazyModeChange: (enabled: boolean) => void
   onStart: () => void
 }
 
-export function SetupScreen({ names, onNamesChange, onStart }: Props) {
+export function SetupScreen({
+  names,
+  crazyMode,
+  onAddPlayer,
+  onRemovePlayer,
+  onCrazyModeChange,
+  onStart,
+}: Props) {
   const [input, setInput] = useState("")
   const [error, setError] = useState("")
   const inputRef = useRef<HTMLInputElement>(null)
@@ -39,16 +51,14 @@ export function SetupScreen({ names, onNamesChange, onStart }: Props) {
 
   const addPlayer = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
-    const name = input.trim()
-    if (!name) {
+    const result = onAddPlayer(input)
+    if (!result.ok) {
+      if (result.reason === "duplicate") {
+        setError(`Ya hay un jugador llamado ${result.name}. Añade una inicial para distinguirlos.`)
+      }
       inputRef.current?.focus()
       return
     }
-    if (names.some((n) => n.toLocaleLowerCase() === name.toLocaleLowerCase())) {
-      setError(`Ya hay un jugador llamado ${name}. Añade una inicial para distinguirlos.`)
-      return
-    }
-    onNamesChange([...names, name])
     setInput("")
     setError("")
   }
@@ -60,7 +70,8 @@ export function SetupScreen({ names, onNamesChange, onStart }: Props) {
       <main className="grid gap-10 lg:grid-cols-[1fr_minmax(0,28rem)] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-10">
         <div className="flex flex-col gap-4">
           <p className="label tabular text-ink-muted">
-            {MIN_PLAYERS}+ jugadores · 1 impostor · {palabrasJuego.length} palabras
+            {MIN_PLAYERS}+ jugadores · {crazyMode ? "modo loco" : "1 impostor"} ·{" "}
+            {palabrasJuego.length} palabras
           </p>
           <h1 className="max-w-[14ch] text-xl leading-(--ic-type-line-height-tight) font-light">
             una carta, una palabra, <Marker>un impostor.</Marker>
@@ -147,7 +158,7 @@ export function SetupScreen({ names, onNamesChange, onStart }: Props) {
                   <span className="min-w-0 flex-1 truncate text-md">{name}</span>
                   <button
                     type="button"
-                    onClick={() => onNamesChange(names.filter((n) => n !== name))}
+                    onClick={() => onRemovePlayer(name)}
                     aria-label={`Quitar a ${name}`}
                     className="grid size-11 shrink-0 place-items-center rounded-sm text-ink-muted transition-colors duration-(--ic-motion-duration-fast) hover:text-ink"
                   >
@@ -159,6 +170,8 @@ export function SetupScreen({ names, onNamesChange, onStart }: Props) {
           ) : (
             <p className="py-2 text-sm text-ink-muted">Añade a todo el grupo. Cada nombre será una carta.</p>
           )}
+
+          <CrazyModeSwitch enabled={crazyMode} onChange={onCrazyModeChange} />
 
           <div className="flex flex-col gap-2">
             <Key
@@ -173,7 +186,9 @@ export function SetupScreen({ names, onNamesChange, onStart }: Props) {
             <p id="start-hint" className="text-center text-sm text-ink-muted" aria-live="polite">
               {missing > 0
                 ? `Falta${missing === 1 ? "" : "n"} ${missing} jugador${missing === 1 ? "" : "es"} para empezar.`
-                : `${names.length} cartas, una de ellas para el impostor.`}
+                : crazyMode
+                  ? `${names.length} cartas. Alguna ronda puede traer sorpresa.`
+                  : `${names.length} cartas, una de ellas para el impostor.`}
             </p>
           </div>
         </section>
@@ -197,6 +212,46 @@ export function SetupScreen({ names, onNamesChange, onStart }: Props) {
           </ol>
         </details>
       </main>
+    </div>
+  )
+}
+
+// Yellow = secret: when on, some rounds secretly change the rules (all impostors, one innocent, none)
+function CrazyModeSwitch({ enabled, onChange }: { enabled: boolean; onChange: (enabled: boolean) => void }) {
+  const labelId = useId()
+  const descriptionId = useId()
+  const percent = Math.round(CRAZY_MODE_PROBABILITY * 100)
+
+  return (
+    <div className="flex items-center justify-between gap-4 border-t border-line pt-6">
+      <div className="flex flex-col gap-1">
+        <span id={labelId} className="text-md font-medium">
+          Modo loco
+        </span>
+        <span id={descriptionId} className="text-sm text-ink-muted">
+          El {percent} % de las rondas cambia en secreto: todos impostores, uno solo inocente o ninguno.
+        </span>
+      </div>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={enabled}
+        aria-labelledby={labelId}
+        aria-describedby={descriptionId}
+        onClick={() => onChange(!enabled)}
+        className={cn(
+          "relative h-8 w-14 shrink-0 rounded-full border transition-colors duration-(--ic-motion-duration-fast) ease-standard",
+          enabled ? "border-support bg-support" : "border-line-strong bg-raised",
+        )}
+      >
+        <span
+          aria-hidden="true"
+          className={cn(
+            "absolute top-1 left-1 size-6 rounded-full shadow-key transition-transform duration-(--ic-motion-duration-normal) ease-expressive motion-reduce:transition-none",
+            enabled ? "translate-x-6 bg-support-ink" : "translate-x-0 bg-ink-muted",
+          )}
+        />
+      </button>
     </div>
   )
 }
