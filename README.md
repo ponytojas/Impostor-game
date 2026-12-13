@@ -18,7 +18,7 @@ A fast, social party game built with React and Vite. Add the players, pass the d
 
 - React + TypeScript, built with Vite (static output in `dist/`)
 - Tailwind CSS
-- shadcn-style UI components
+- Industrial-color design tokens (generated CSS variables)
 
 ## Getting started
 
@@ -44,7 +44,7 @@ pnpm typecheck  # tsc
 
 - `index.html` page shell, metadata and theme init script
 - `src/main.tsx` entry point, `src/App.tsx` the game, `src/index.css` Tailwind and design tokens
-- `src/components/` shared components, `src/components/ui/` UI primitives
+- `src/components/` screens, cards and controls; `src/styles/` generated design tokens
 - `src/lib/` utilities, game logic (`game.ts`) and word list (`words.ts`)
 - `public/` static assets
 

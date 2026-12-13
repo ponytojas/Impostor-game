@@ -1,144 +1,130 @@
 @import "tailwindcss";
-@import "tw-animate-css";
+@import "./styles/industrial-color.css";
 
-@custom-variant dark (&:is(.dark *));
-
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-:root {
-  --background: oklch(0.985 0.01 85);
-  --foreground: oklch(0.22 0.02 75);
-  --card: oklch(0.995 0.008 85);
-  --card-foreground: oklch(0.22 0.02 75);
-  --popover: oklch(0.995 0.008 85);
-  --popover-foreground: oklch(0.22 0.02 75);
-  --primary: oklch(0.36 0.09 190);
-  --primary-foreground: oklch(0.98 0.01 85);
-  --secondary: oklch(0.95 0.01 85);
-  --secondary-foreground: oklch(0.28 0.03 75);
-  --muted: oklch(0.94 0.01 85);
-  --muted-foreground: oklch(0.5 0.03 75);
-  --accent: oklch(0.92 0.02 140);
-  --accent-foreground: oklch(0.25 0.03 75);
-  --destructive: oklch(0.55 0.2 30);
-  --destructive-foreground: oklch(0.98 0.01 85);
-  --border: oklch(0.9 0.01 85);
-  --input: oklch(0.9 0.01 85);
-  --ring: oklch(0.5 0.06 190);
-  --chart-1: oklch(0.54 0.14 190);
-  --chart-2: oklch(0.64 0.12 140);
-  --chart-3: oklch(0.48 0.1 80);
-  --chart-4: oklch(0.72 0.12 60);
-  --chart-5: oklch(0.6 0.12 20);
-  --radius: 1rem;
-  --sidebar: oklch(0.98 0.01 85);
-  --sidebar-foreground: oklch(0.22 0.02 75);
-  --sidebar-primary: oklch(0.36 0.09 190);
-  --sidebar-primary-foreground: oklch(0.98 0.01 85);
-  --sidebar-accent: oklch(0.94 0.01 85);
-  --sidebar-accent-foreground: oklch(0.28 0.03 75);
-  --sidebar-border: oklch(0.9 0.01 85);
-  --sidebar-ring: oklch(0.5 0.06 190);
-}
-
-.dark {
-  --background: oklch(0.17 0.02 75);
-  --foreground: oklch(0.96 0.01 85);
-  --card: oklch(0.21 0.02 75);
-  --card-foreground: oklch(0.96 0.01 85);
-  --popover: oklch(0.21 0.02 75);
-  --popover-foreground: oklch(0.96 0.01 85);
-  --primary: oklch(0.72 0.1 190);
-  --primary-foreground: oklch(0.18 0.02 75);
-  --secondary: oklch(0.28 0.02 75);
-  --secondary-foreground: oklch(0.94 0.01 85);
-  --muted: oklch(0.28 0.02 75);
-  --muted-foreground: oklch(0.7 0.03 85);
-  --accent: oklch(0.32 0.04 140);
-  --accent-foreground: oklch(0.95 0.01 85);
-  --destructive: oklch(0.55 0.2 30);
-  --destructive-foreground: oklch(0.98 0.01 85);
-  --border: oklch(0.32 0.02 75);
-  --input: oklch(0.32 0.02 75);
-  --ring: oklch(0.6 0.08 190);
-  --chart-1: oklch(0.7 0.12 190);
-  --chart-2: oklch(0.68 0.1 140);
-  --chart-3: oklch(0.6 0.1 80);
-  --chart-4: oklch(0.74 0.12 60);
-  --chart-5: oklch(0.62 0.12 20);
-  --sidebar: oklch(0.19 0.02 75);
-  --sidebar-foreground: oklch(0.96 0.01 85);
-  --sidebar-primary: oklch(0.72 0.1 190);
-  --sidebar-primary-foreground: oklch(0.18 0.02 75);
-  --sidebar-accent: oklch(0.28 0.02 75);
-  --sidebar-accent-foreground: oklch(0.95 0.01 85);
-  --sidebar-border: oklch(0.32 0.02 75);
-  --sidebar-ring: oklch(0.6 0.08 190);
+/* Only the style's tokens exist: Tailwind's default palette, radii, type scale and shadows are removed */
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --text-*: initial;
+  --shadow-*: initial;
+  --font-*: initial;
+  --ease-*: initial;
 }
 
 @theme inline {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --color-base: var(--ic-color-bg);
+  --color-housing: var(--ic-color-surface);
+  --color-raised: var(--ic-color-surface-raised);
+  --color-screen: var(--ic-color-display);
+  --color-screen-text: var(--ic-color-display-text);
+  --color-ink: var(--ic-color-text);
+  --color-ink-muted: var(--ic-color-text-muted);
+  --color-line: var(--ic-color-border);
+  --color-line-strong: var(--ic-color-border-strong);
+  --color-owner: var(--ic-color-accent);
+  --color-owner-contrast: var(--ic-color-accent-contrast);
+  --color-support: var(--ic-color-support2);
+  --color-danger: var(--ic-color-danger);
+  --color-focus: var(--ic-color-focus);
+
+  /* Inter replaces the style's Allo by the user's choice; also used for labels instead of a mono */
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+
+  --text-xs: var(--ic-type-scale-xs);
+  --text-xs--letter-spacing: var(--ic-type-tracking-label);
+  --text-xs--line-height: var(--ic-type-line-height-tight);
+  --text-sm: var(--ic-type-scale-sm);
+  --text-sm--line-height: var(--ic-type-line-height-normal);
+  --text-md: var(--ic-type-scale-md);
+  --text-md--line-height: var(--ic-type-line-height-normal);
+  --text-lg: var(--ic-type-scale-lg);
+  --text-lg--line-height: var(--ic-type-line-height-tight);
+  --text-xl: var(--ic-type-scale-xl);
+  --text-xl--line-height: var(--ic-type-line-height-display);
+  --text-xl--letter-spacing: var(--ic-type-tracking-display);
+
+  --radius-sm: var(--ic-radius-sm);
+  --radius-md: var(--ic-radius-md);
+  --radius-lg: var(--ic-radius-lg);
+  --radius-full: var(--ic-radius-full);
+
+  --shadow-key: var(--ic-shadow-key);
+  --shadow-key-pressed: var(--ic-shadow-key-pressed);
+  --shadow-housing: var(--ic-shadow-housing);
+
+  --ease-standard: var(--ic-motion-easing-standard);
+  --ease-exit: var(--ic-motion-easing-exit);
+  --ease-expressive: var(--ic-motion-easing-expressive);
+
+  --animate-deal: deal var(--ic-motion-duration-expressive) var(--ic-motion-easing-expressive) both;
+  --animate-drain: drain linear both;
+}
+
+/* A dealt card drops into place: the one expressive (mechanical) motion, once per round */
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes drain {
+  to {
+    transform: scaleX(0);
+  }
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+  html {
+    background-color: var(--ic-color-bg);
+    color: var(--ic-color-text);
+    font-family: var(--font-sans);
+    font-size: var(--ic-type-scale-md);
+    line-height: var(--ic-type-line-height-normal);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
   }
+
   body {
-    @apply bg-background text-foreground;
+    min-height: 100dvh;
   }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: var(--ic-border-thick) solid var(--ic-color-focus);
+    outline-offset: 2px;
+  }
+
+  [data-theme="dark"] :focus-visible {
+    outline-color: var(--ic-color-support1);
+  }
+
+  ::selection {
+    background-color: var(--ic-color-accent);
+    color: var(--ic-color-accent-contrast);
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 11px uppercase technical label: the only place uppercase is allowed */
+@utility label {
+  font-size: var(--ic-type-scale-xs);
+  line-height: var(--ic-type-line-height-tight);
+  letter-spacing: var(--ic-type-tracking-label);
+  text-transform: uppercase;
+  font-weight: var(--ic-type-weight-medium);
+  font-variant-numeric: tabular-nums;
 }

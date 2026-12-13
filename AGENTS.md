@@ -4,7 +4,7 @@
 
 - Vite + React single-page app. `index.html` holds metadata and the theme init script; `src/main.tsx` mounts `src/App.tsx` (the whole game).
 - `src/index.css` holds Tailwind setup and design tokens.
-- `src/components/` contains shared React components; `src/components/ui/` hosts shadcn-style UI primitives.
+- `src/components/` contains the React components: screens (`setup-screen.tsx`, `game-screen.tsx`), `player-card.tsx`, the `Key` control (`key.tsx`) and the theme toggle.
 - `src/lib/` houses utilities, pure game logic and domain data (`utils.ts`, `game.ts`, `words.ts`, `theme.ts`).
 - `public/` stores static assets like icons and images served at the site root.
 
@@ -22,11 +22,18 @@ Use `pnpm` (lockfile is `pnpm-lock.yaml`):
 
 ## Coding Style & Naming Conventions
 
-- TypeScript + React (`.ts`/`.tsx`), no semicolons, 2-space indentation; oxfmt enforces formatting (`src/components/ui/` is excluded to keep shadcn sources untouched).
+- TypeScript + React (`.ts`/`.tsx`), no semicolons, 2-space indentation; oxfmt enforces formatting.
 - Dependencies are pinned to exact versions.
 - Component names are PascalCase; file names are lowercase or kebab-case (e.g., `theme-toggle.tsx`, `button.tsx`).
-- Tailwind CSS is the primary styling approach; design tokens live in `src/index.css`.
+- Tailwind CSS is the primary styling approach. Tailwind's default palette, radii, type scale and shadows are disabled in `src/index.css`: only the style's tokens exist (e.g. `bg-housing`, `text-ink-muted`, `rounded-lg`, `shadow-key`, `label`).
 - Use path aliases from `tsconfig.json` (e.g., `@/components`, `@/lib`).
+
+## Design
+
+- Visual style: **industrial-color** from the `design-styles` skill (owner colour signal orange, yellow support, rounded squares, physical keys, dark "display" panels).
+- Tokens are generated into `src/styles/industrial-color.css` (prefixed `--ic-`, without the `prefers-color-scheme` block because the theme is set via `data-theme`); never edit it by hand and never hard-code colours, radii or durations.
+- Deliberate deviations: Inter everywhere (owner's choice) instead of Allo, and 11px uppercase Inter labels instead of a mono.
+- Game rule for the UI: a revealed impostor card must look exactly like a word card, so nobody can tell from across the table.
 
 ## Testing Guidelines
 

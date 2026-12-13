@@ -1,0 +1,93 @@
+/* Generated from the industrial-color style tokens (design-styles skill):
+   node tokens-to-css.mjs styles/industrial-color/tokens.json, prefixed --ic-, prefers-color-scheme block removed
+   (the theme is resolved in JS and set as data-theme on <html>). Do not edit by hand. */
+:root {
+  --ic-color-bg: #d4d4d2;
+  --ic-color-surface: #e8e8e5;
+  --ic-color-surface-raised: #f3f3f1;
+  --ic-color-display: #161616;
+  --ic-color-display-text: #f2f2f0;
+  --ic-color-text: #111111;
+  --ic-color-text-muted: #525250;
+  --ic-color-border: #b9b9b6;
+  --ic-color-border-strong: #8e8e8b;
+  --ic-color-accent: #ff4f00;
+  --ic-color-accent-contrast: #111111;
+  --ic-color-support1: #2747a8;
+  --ic-color-support1-contrast: #ffffff;
+  --ic-color-support2: #ffc833;
+  --ic-color-success: #2e9e5b;
+  --ic-color-warning: #ffc833;
+  --ic-color-danger: #d51f26;
+  --ic-color-focus: #2747a8;
+  --ic-color-data1: #d7262e;
+  --ic-color-data2: #e9a23b;
+  --ic-color-data3: #7f9a3a;
+  --ic-color-data4: #3f8fd6;
+  --ic-font-display: "Allo", "Inter", system-ui, sans-serif;
+  --ic-font-body: "Allo", "Inter", system-ui, sans-serif;
+  --ic-font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+  --ic-font-roundness: 50;
+  --ic-type-scale-xs: 11px;
+  --ic-type-scale-sm: 13px;
+  --ic-type-scale-md: 15px;
+  --ic-type-scale-lg: 22px;
+  --ic-type-scale-xl: 36px;
+  --ic-type-scale-2xl: 64px;
+  --ic-type-weight-light: 300;
+  --ic-type-weight-regular: 400;
+  --ic-type-weight-medium: 500;
+  --ic-type-line-height-display: 1;
+  --ic-type-line-height-tight: 1.2;
+  --ic-type-line-height-normal: 1.45;
+  --ic-type-tracking-display: -0.02em;
+  --ic-type-tracking-normal: 0;
+  --ic-type-tracking-label: 0.08em;
+  --ic-space-0: 0;
+  --ic-space-1: 4px;
+  --ic-space-2: 8px;
+  --ic-space-3: 12px;
+  --ic-space-4: 16px;
+  --ic-space-6: 24px;
+  --ic-space-8: 32px;
+  --ic-space-12: 48px;
+  --ic-space-16: 64px;
+  --ic-space-24: 96px;
+  --ic-radius-none: 0;
+  --ic-radius-sm: 6px;
+  --ic-radius-md: 10px;
+  --ic-radius-lg: 16px;
+  --ic-radius-full: 9999px;
+  --ic-border-thin: 1px;
+  --ic-border-thick: 2px;
+  --ic-shadow-none: none;
+  --ic-shadow-key: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 2px 0 rgba(0, 0, 0, 0.18);
+  --ic-shadow-key-pressed: inset 0 2px 3px rgba(0, 0, 0, 0.2);
+  --ic-shadow-housing: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 12px 32px rgba(0, 0, 0, 0.14);
+  --ic-motion-duration-fast: 90ms;
+  --ic-motion-duration-normal: 180ms;
+  --ic-motion-duration-expressive: 360ms;
+  --ic-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ic-motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ic-motion-easing-expressive: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ic-layout-columns: 12;
+  --ic-layout-gutter: 16px;
+  --ic-layout-max-width: 1280px;
+  --ic-layout-density: comfortable;
+}
+
+[data-theme="dark"] {
+  --ic-color-bg: #151515;
+  --ic-color-surface: #1f1f1f;
+  --ic-color-surface-raised: #2a2a2a;
+  --ic-color-display: #000000;
+  --ic-color-text: #ededeb;
+  --ic-color-text-muted: #9a9a97;
+  --ic-color-border: #363636;
+  --ic-color-border-strong: #4a4a4a;
+  --ic-color-accent: #ff5a14;
+  --ic-color-support1: #5b7ff0;
+  --ic-color-support2: #ffd04d;
+  --ic-color-accent-contrast: #111111;
+  --ic-color-support1-contrast: #111111;
+}

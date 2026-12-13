@@ -1,4 +1,7 @@
 export const IMPOSTOR = "Impostor"
+export const MIN_PLAYERS = 3
+export const REVEAL_MS = 5000
+export const MAX_NAME_LENGTH = 24
 
 export type Player = {
   name: string
