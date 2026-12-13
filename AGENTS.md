@@ -2,9 +2,10 @@
 
 ## Project Structure & Module Organization
 
-- `app/` holds the Next.js App Router entry points (e.g., `app/layout.tsx`, `app/page.tsx`) and global styles in `app/globals.css`.
-- `components/` contains shared React components; `components/ui/` hosts shadcn-style UI primitives.
-- `lib/` houses utilities, pure game logic and domain data (`lib/utils.ts`, `lib/game.ts`, `lib/words.ts`).
+- Vite + React single-page app. `index.html` holds metadata and the theme init script; `src/main.tsx` mounts `src/App.tsx` (the whole game).
+- `src/index.css` holds Tailwind setup and design tokens.
+- `src/components/` contains shared React components; `src/components/ui/` hosts shadcn-style UI primitives.
+- `src/lib/` houses utilities, pure game logic and domain data (`utils.ts`, `game.ts`, `words.ts`, `theme.ts`).
 - `public/` stores static assets like icons and images served at the site root.
 
 ## Build, Test, and Development Commands
@@ -12,19 +13,19 @@
 Use `pnpm` (lockfile is `pnpm-lock.yaml`):
 
 - `pnpm install` — install dependencies.
-- `pnpm dev` — start the local Next.js dev server.
-- `pnpm build` — build the production bundle.
-- `pnpm start` — serve the production build.
+- `pnpm dev` — start the Vite dev server.
+- `pnpm build` — typecheck and build the static site into `dist/`.
+- `pnpm preview` — serve `dist/` locally.
 - `pnpm lint` — run oxlint across the repository.
 - `pnpm format` — format with oxfmt (config in `.oxfmtrc.json`).
-- `pnpm typecheck` — run `tsc --noEmit` (the build no longer ignores type errors).
+- `pnpm typecheck` — run `tsc` (no emit).
 
 ## Coding Style & Naming Conventions
 
-- TypeScript + React (`.ts`/`.tsx`), no semicolons, 2-space indentation; oxfmt enforces formatting (`components/ui/` is excluded to keep shadcn sources untouched).
+- TypeScript + React (`.ts`/`.tsx`), no semicolons, 2-space indentation; oxfmt enforces formatting (`src/components/ui/` is excluded to keep shadcn sources untouched).
 - Dependencies are pinned to exact versions.
-- Component names are PascalCase; file names are lowercase or kebab-case (e.g., `theme-provider.tsx`, `button.tsx`).
-- Tailwind CSS is the primary styling approach; design tokens live in `app/globals.css`.
+- Component names are PascalCase; file names are lowercase or kebab-case (e.g., `theme-toggle.tsx`, `button.tsx`).
+- Tailwind CSS is the primary styling approach; design tokens live in `src/index.css`.
 - Use path aliases from `tsconfig.json` (e.g., `@/components`, `@/lib`).
 
 ## Testing Guidelines
@@ -40,23 +41,5 @@ Use `pnpm` (lockfile is `pnpm-lock.yaml`):
 
 ## Sync & Deployment Notes
 
-- Self-hosted on a VPS (no Vercel, no v0.app sync). The app has no analytics or third-party scripts.
-- Theme (light/dark) is handled without libraries: `lib/theme.ts` (inline init script in `<head>` + `setTheme`) and `components/theme-toggle.tsx`.
-
-<!-- BEGIN:nextjs-agent-rules -->
-
-## This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
-
-<!-- BEGIN:nextjs-agent-upgrade -->
-
-## Next.js upgrade reminders
-
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
-
-<!-- END:nextjs-agent-upgrade -->
+- Self-hosted on a VPS as static files from `dist/` (no Vercel, no v0.app sync). The app has no analytics or third-party scripts; the Inter font is bundled via `@fontsource-variable/inter`.
+- Theme (light/dark) is handled without libraries: inline init script in `index.html`, `src/lib/theme.ts` (`setTheme`) and `src/components/theme-toggle.tsx`.

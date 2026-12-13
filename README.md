@@ -1,6 +1,6 @@
 # Impostor Game
 
-A fast, social party game built with Next.js. Add the players, pass the device around so each one secretly reveals their card, and find out who is the impostor.
+A fast, social party game built with React and Vite. Add the players, pass the device around so each one secretly reveals their card, and find out who is the impostor.
 
 ## Live site
 
@@ -16,8 +16,7 @@ A fast, social party game built with Next.js. Add the players, pass the device a
 
 ## Tech stack
 
-- Next.js App Router
-- React + TypeScript
+- React + TypeScript, built with Vite (static output in `dist/`)
 - Tailwind CSS
 - shadcn-style UI components
 
@@ -28,23 +27,27 @@ pnpm install
 pnpm dev
 ```
 
-Open <http://localhost:3000>
+Open <http://localhost:5173>
 
 ## Scripts
 
 ```bash
-pnpm dev
-pnpm build
-pnpm start
+pnpm dev        # dev server
+pnpm build      # typecheck + static build to dist/
+pnpm preview    # serve dist/ locally
 pnpm lint       # oxlint
 pnpm format     # oxfmt
-pnpm typecheck  # tsc --noEmit
+pnpm typecheck  # tsc
 ```
 
 ## Project structure
 
-- `app/` app router entry points and global styles
-- `components/` shared components
-- `components/ui/` UI primitives
-- `lib/` utilities, game logic (`game.ts`) and word list (`words.ts`)
+- `index.html` page shell, metadata and theme init script
+- `src/main.tsx` entry point, `src/App.tsx` the game, `src/index.css` Tailwind and design tokens
+- `src/components/` shared components, `src/components/ui/` UI primitives
+- `src/lib/` utilities, game logic (`game.ts`) and word list (`words.ts`)
 - `public/` static assets
+
+## Deployment
+
+`pnpm build` produces a fully static site in `dist/`; serve it with any static web server (e.g. Caddy or nginx). No Node process is needed at runtime.
