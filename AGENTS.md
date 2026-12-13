@@ -49,5 +49,6 @@ Use `pnpm` (lockfile is `pnpm-lock.yaml`):
 
 ## Sync & Deployment Notes
 
+- Deployed with Dokploy from `main` using the repository `Dockerfile` (nginx on port 80, `deploy/nginx.conf`); image digests are pinned.
 - Self-hosted on a VPS as static files from `dist/` (no Vercel, no v0.app sync). The app has no analytics or third-party scripts; the Inter font is bundled via `@fontsource-variable/inter`.
 - Theme (light/dark) is handled without libraries: inline init script in `index.html`, `src/lib/theme.ts` (`setTheme`) and `src/components/theme-toggle.tsx`.

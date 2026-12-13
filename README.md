@@ -50,4 +50,8 @@ pnpm typecheck  # tsc
 
 ## Deployment
 
-`pnpm build` produces a fully static site in `dist/`; serve it with any static web server (e.g. Caddy or nginx). No Node process is needed at runtime.
+Deployed with Dokploy on the VPS at <https://impostor.ponytojas.dev>, behind Traefik and Cloudflare (Full strict).
+
+- Build: repository `Dockerfile` (Node builds `dist/`, nginx serves it on port 80; config in `deploy/nginx.conf`).
+- Hashed files in `/assets/` are cached for a year; `index.html` is always revalidated.
+- Local check: `docker build -t impostor . && docker run --rm -p 8080:80 impostor`.
