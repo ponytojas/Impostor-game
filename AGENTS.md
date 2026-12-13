@@ -40,7 +40,8 @@ Use `pnpm` (lockfile is `pnpm-lock.yaml`):
 
 ## Sync & Deployment Notes
 
-- This repo is synced with v0.app and deployed via Vercel (see `README.md`); coordinate changes to avoid overwrites.
+- Self-hosted on a VPS (no Vercel, no v0.app sync). The app has no analytics or third-party scripts.
+- Theme (light/dark) is handled without libraries: `lib/theme.ts` (inline init script in `<head>` + `setTheme`) and `components/theme-toggle.tsx`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
