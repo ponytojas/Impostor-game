@@ -24,6 +24,8 @@
   --color-owner: var(--ic-color-accent);
   --color-owner-contrast: var(--ic-color-accent-contrast);
   --color-support: var(--ic-color-support2);
+  /* The style has no support2Contrast token: the display colour stays dark in both themes (AA ≥ 11:1) */
+  --color-support-ink: var(--ic-color-display);
   --color-danger: var(--ic-color-danger);
   --color-focus: var(--ic-color-focus);
 

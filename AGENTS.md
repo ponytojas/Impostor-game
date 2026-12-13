@@ -33,7 +33,8 @@ Use `pnpm` (lockfile is `pnpm-lock.yaml`):
 - Visual style: **industrial-color** from the `design-styles` skill (owner colour signal orange, yellow support, rounded squares, physical keys, dark "display" panels).
 - Tokens are generated into `src/styles/industrial-color.css` (prefixed `--ic-`, without the `prefers-color-scheme` block because the theme is set via `data-theme`); never edit it by hand and never hard-code colours, radii or durations.
 - Deliberate deviations: Inter everywhere (owner's choice) instead of Allo, and 11px uppercase Inter labels instead of a mono.
-- Game rule for the UI: a revealed impostor card must look exactly like a word card, so nobody can tell from across the table.
+- Game rule for the UI: revealed cards all use the same black display; the impostor's card differs only in its content (yellow mask icon + "impostor"), never in a full-card colour, so it is clear up close but not across the table.
+- Yellow (support2) has one meaning: the secret / the impostor ("shhh." sticker, highlighted "impostor" in copy, the impostor's card). Text on yellow uses `text-support-ink`.
 
 ## Testing Guidelines
 

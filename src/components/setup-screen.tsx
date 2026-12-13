@@ -1,13 +1,24 @@
-import { useId, useRef, useState, type SubmitEvent } from "react"
+import { useId, useRef, useState, type ReactNode, type SubmitEvent } from "react"
 import { ChevronDown, CircleAlert, Plus, X } from "lucide-react"
 import { AppHeader } from "@/components/app-header"
 import { Key } from "@/components/key"
 import { MAX_NAME_LENGTH, MIN_PLAYERS } from "@/lib/game"
 import { palabrasJuego } from "@/lib/words"
 
-const STEPS = [
+// Yellow (support) always means "the secret / the impostor": the sticker, these marks and the impostor's card
+function Marker({ children }: { children: ReactNode }) {
+  return (
+    <mark className="rounded-sm bg-support box-decoration-clone px-1 text-support-ink [margin-inline:-0.125em]">
+      {children}
+    </mark>
+  )
+}
+
+const STEPS: ReactNode[] = [
   "Cada jugador toca su carta y mira su palabra sin que nadie más la vea.",
-  "Todos tienen la misma palabra menos uno: el impostor.",
+  <>
+    Todos tienen la misma palabra menos uno: <Marker>el impostor</Marker>.
+  </>,
   "Por turnos, describid la palabra sin decirla.",
   "Descubrid quién es el impostor antes de que os descubra.",
 ]
@@ -51,7 +62,9 @@ export function SetupScreen({ names, onNamesChange, onStart }: Props) {
           <p className="label tabular text-ink-muted">
             {MIN_PLAYERS}+ jugadores · 1 impostor · {palabrasJuego.length} palabras
           </p>
-          <h1 className="max-w-[14ch] text-xl font-light">una carta, una palabra, un impostor.</h1>
+          <h1 className="max-w-[14ch] text-xl leading-(--ic-type-line-height-tight) font-light">
+            una carta, una palabra, <Marker>un impostor.</Marker>
+          </h1>
           <p className="hidden max-w-[48ch] text-md text-ink-muted sm:block">
             Reunid al grupo en torno a un solo móvil, repartid las cartas y descubrid quién finge conocer la
             palabra.
@@ -64,7 +77,7 @@ export function SetupScreen({ names, onNamesChange, onStart }: Props) {
         >
           <span
             aria-hidden="true"
-            className="absolute -top-3 right-6 rotate-6 rounded-sm bg-support px-3 py-1 text-md font-medium text-ink shadow-key"
+            className="absolute -top-3 right-6 rotate-6 rounded-sm bg-support px-3 py-1 text-md font-medium text-support-ink shadow-key"
           >
             shhh.
           </span>
@@ -176,7 +189,7 @@ export function SetupScreen({ names, onNamesChange, onStart }: Props) {
           </summary>
           <ol className="flex flex-col pb-2">
             {STEPS.map((step, index) => (
-              <li key={step} className="flex gap-4 border-t border-line py-3">
+              <li key={index} className="flex gap-4 border-t border-line py-3">
                 <span className="tabular text-sm text-ink-muted">{String(index + 1).padStart(2, "0")}</span>
                 <span className="text-md">{step}</span>
               </li>

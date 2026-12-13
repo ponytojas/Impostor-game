@@ -1,4 +1,4 @@
-import { Eye } from "lucide-react"
+import { Eye, VenetianMask } from "lucide-react"
 import { IMPOSTOR, REVEAL_MS, type Player } from "@/lib/game"
 import { cn } from "@/lib/utils"
 
@@ -10,7 +10,8 @@ type Props = {
   onToggle: () => void
 }
 
-// Impostor and word share exactly the same look: from across the table nobody can tell them apart
+// Revealed cards share the black display; only the impostor's content changes (yellow mask), so the
+// difference is readable up close but there is no full-card colour flash visible across the table
 export function PlayerCard({ player, index, revealedUntil, now, onToggle }: Props) {
   const revealed = revealedUntil !== undefined
   const isImpostor = player.role === IMPOSTOR
@@ -42,11 +43,18 @@ export function PlayerCard({ player, index, revealedUntil, now, onToggle }: Prop
 
       {revealed ? (
         <span aria-live="polite" className="flex flex-col gap-2">
-          <span className="text-lg break-words hyphens-auto" lang="es">
-            {isImpostor ? "eres el impostor" : player.role.toLocaleLowerCase()}
-          </span>
+          {isImpostor ? (
+            <span className="flex items-center gap-2 text-support">
+              <VenetianMask className="size-7 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+              <span className="text-lg font-medium">impostor</span>
+            </span>
+          ) : (
+            <span className="text-lg break-words hyphens-auto" lang="es">
+              {player.role.toLocaleLowerCase()}
+            </span>
+          )}
           <span className="text-sm text-screen-text/70">
-            {isImpostor ? "No conoces la palabra." : player.name}
+            {isImpostor ? "No conoces la palabra. Disimula." : player.name}
           </span>
         </span>
       ) : (
