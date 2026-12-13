@@ -1,0 +1,132 @@
+@import "tailwindcss";
+@import "./styles/industrial-color.css";
+
+/* Only the style's tokens exist: Tailwind's default palette, radii, type scale and shadows are removed */
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --text-*: initial;
+  --shadow-*: initial;
+  --font-*: initial;
+  --ease-*: initial;
+}
+
+@theme inline {
+  --color-base: var(--ic-color-bg);
+  --color-housing: var(--ic-color-surface);
+  --color-raised: var(--ic-color-surface-raised);
+  --color-screen: var(--ic-color-display);
+  --color-screen-text: var(--ic-color-display-text);
+  --color-ink: var(--ic-color-text);
+  --color-ink-muted: var(--ic-color-text-muted);
+  --color-line: var(--ic-color-border);
+  --color-line-strong: var(--ic-color-border-strong);
+  --color-owner: var(--ic-color-accent);
+  --color-owner-contrast: var(--ic-color-accent-contrast);
+  --color-support: var(--ic-color-support2);
+  /* The style has no support2Contrast token: the display colour stays dark in both themes (AA ≥ 11:1) */
+  --color-support-ink: var(--ic-color-display);
+  --color-danger: var(--ic-color-danger);
+  --color-focus: var(--ic-color-focus);
+
+  /* Inter replaces the style's Allo by the user's choice; also used for labels instead of a mono */
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+
+  --text-xs: var(--ic-type-scale-xs);
+  --text-xs--letter-spacing: var(--ic-type-tracking-label);
+  --text-xs--line-height: var(--ic-type-line-height-tight);
+  --text-sm: var(--ic-type-scale-sm);
+  --text-sm--line-height: var(--ic-type-line-height-normal);
+  --text-md: var(--ic-type-scale-md);
+  --text-md--line-height: var(--ic-type-line-height-normal);
+  --text-lg: var(--ic-type-scale-lg);
+  --text-lg--line-height: var(--ic-type-line-height-tight);
+  --text-xl: var(--ic-type-scale-xl);
+  --text-xl--line-height: var(--ic-type-line-height-display);
+  --text-xl--letter-spacing: var(--ic-type-tracking-display);
+
+  --radius-sm: var(--ic-radius-sm);
+  --radius-md: var(--ic-radius-md);
+  --radius-lg: var(--ic-radius-lg);
+  --radius-full: var(--ic-radius-full);
+
+  --shadow-key: var(--ic-shadow-key);
+  --shadow-key-pressed: var(--ic-shadow-key-pressed);
+  --shadow-housing: var(--ic-shadow-housing);
+
+  --ease-standard: var(--ic-motion-easing-standard);
+  --ease-exit: var(--ic-motion-easing-exit);
+  --ease-expressive: var(--ic-motion-easing-expressive);
+
+  --animate-deal: deal var(--ic-motion-duration-expressive) var(--ic-motion-easing-expressive) both;
+  --animate-drain: drain linear both;
+}
+
+/* A dealt card drops into place: the one expressive (mechanical) motion, once per round */
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes drain {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--ic-color-bg);
+    color: var(--ic-color-text);
+    font-family: var(--font-sans);
+    font-size: var(--ic-type-scale-md);
+    line-height: var(--ic-type-line-height-normal);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: var(--ic-border-thick) solid var(--ic-color-focus);
+    outline-offset: 2px;
+  }
+
+  [data-theme="dark"] :focus-visible {
+    outline-color: var(--ic-color-support1);
+  }
+
+  ::selection {
+    background-color: var(--ic-color-accent);
+    color: var(--ic-color-accent-contrast);
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 11px uppercase technical label: the only place uppercase is allowed */
+@utility label {
+  font-size: var(--ic-type-scale-xs);
+  line-height: var(--ic-type-line-height-tight);
+  letter-spacing: var(--ic-type-tracking-label);
+  text-transform: uppercase;
+  font-weight: var(--ic-type-weight-medium);
+  font-variant-numeric: tabular-nums;
+}
